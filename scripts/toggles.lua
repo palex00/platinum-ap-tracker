@@ -30,8 +30,16 @@ function toggle_splitmap()
     end
 end
 
+local inlogic_layout_split = false
+
 function toggle_inlogic()
-    if inlogic_split() then
+    local split = inlogic_split()
+    if split == inlogic_layout_split then
+        return
+    end
+    inlogic_layout_split = split
+
+    if split then
         Tracker:AddLayouts("layouts/inlogic/inlogic_split.json")
     else
         Tracker:AddLayouts("layouts/inlogic/inlogic_new.json")
